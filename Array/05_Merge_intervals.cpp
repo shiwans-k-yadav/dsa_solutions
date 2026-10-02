@@ -1,21 +1,21 @@
 class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
-        sort(intervals.begin(), intervals.end());
+        int n = intervals.size();
+        sort(begin(intervals),end(intervals));
+        vector<vector<int>> result;
 
-        vector<vector<int>> ans;
+        result.push_back(intervals[0]);
 
-        for (auto interval : intervals) {
-            // No overlap
-            if (ans.empty() || ans.back()[1] < interval[0]) {
-                ans.push_back(interval);
+        for(int i=1;i<n;i++){
+            if(intervals[i][0] <= result.back()[1]){    //case of overlapping
+                result.back()[0] = min(intervals[i][0] , result.back()[0]);
+                result.back()[1] = max(intervals[i][1] , result.back()[1]);
             }
-            // Overlap
-            else {
-                ans.back()[1] = max(ans.back()[1], interval[1]);
+            else{
+                result.push_back(intervals[i]);
             }
         }
-
-        return ans;
+        return result;
     }
 };
